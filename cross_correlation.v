@@ -9,6 +9,22 @@ module cross_correlation (
 );
 
   // Write your logic here...
+	reg [6:0] count;
 	
+	assign z_o = (count != 0);
+	
+	always @ (posedge clk or posedge reset) begin 
+		if (reset) begin 
+			count <= 0;
+		end else begin 
+		// No priority between sig_x_i and sig_y_i
+			if (sig_x_i & (~sig_y_i)) 
+				count <= count + 1;
+			else if ((~sig_x_i) & sig_y_i) 
+				count <= count - 1;
+			else 
+				count <= count;
+		end 
+	end 
 
 endmodule
